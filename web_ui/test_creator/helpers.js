@@ -135,3 +135,14 @@ function import_course(){
         reader.readAsText(file);
     });
 }
+
+function speakText(text) {
+    const utterance = new SpeechSynthesisUtterance(text); // Create speech object
+    utterance.lang = 'zh-CN';
+    utterance.rate = 1; // Speed (0.5 slower, 2 faster)
+    utterance.pitch = 1; // Pitch (0 lower, 2 higher)
+    utterance.volume = 0.7; // Volume (0 to 1)
+    const voices = speechSynthesis.getVoices(); // Get available voices
+    utterance.voice = voices[0]; // Select a voice
+    window.speechSynthesis.speak(utterance); // Speak the text
+}

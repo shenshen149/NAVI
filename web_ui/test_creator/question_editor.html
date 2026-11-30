@@ -80,9 +80,12 @@
             let div = document.createElement("div")
             let title = document.createElement("div")
             title.innerHTML="<h3>fill in<h3>"
-            let question_input = document.createElement("input")
+            let question_input = document.createElement("textarea")
             question_input.placeholder="question"
             question_input.className="inp"
+            let audio_template = document.createElement("button")
+            audio_template.textContent="audio template"
+            audio_template.onclick=()=>{question_input.value = "<button class='btn' onclick='speakText(' ')'>play sound</button>"}
             let description_input = document.createElement("input")
             description_input.placeholder="description"
             description_input.className="inp"
@@ -105,7 +108,7 @@
                 description_input.value=""
                 correct_input.value=""
             }
-            div.append(title,question_input,correct_input,description_input,submit_btn)
+            div.append(title,question_input,audio_template,correct_input,description_input,submit_btn)
             document.getElementById("editor").append(div)
         }
         function set_mcq_input(){

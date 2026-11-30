@@ -1,10 +1,31 @@
 
 let provider = null
 
-function set_url(url){
+async function set_url(url){
     if(!document.getElementById("server_url"))return
     document.getElementById("server_url").innerHTML=url
     sessionStorage.setItem("navi_server_url",url)
+    
+    async function add_url(){
+        let data = await localstorage_provider.get_user_data()
+        for(let i=0; i<data.urls.length;i++){
+            if(data.urls[i]==url){
+                return
+            }
+        }
+        data.urls.push(url)
+        localStorage.setItem("NAVI_USER_DATA",JSON.stringify(data))
+    }
+    add_url()
+    let data = await localstorage_provider.get_user_data()
+    document.getElementById("url-list").innerHTML=""
+    for(let i=0; i<data.urls.length;i++){
+        let btn = document.createElement("button")
+        btn.textContent=data.urls[i]
+        btn.onclick=()=>{set_url(data.urls[i])}
+        document.getElementById("url-list").append(btn)
+    }
+
 }
 const localstorage_provider = {
     async get_user_data(){
@@ -14,7 +35,8 @@ const localstorage_provider = {
                 quick_messages:[],
                 checklists:[
                     {name:"mylist",items:["hceck item 1","check item 2"]}
-                ]
+                ],
+                urls:[]
             }))
         }
         let data = JSON.parse(localStorage.getItem("NAVI_USER_DATA"))

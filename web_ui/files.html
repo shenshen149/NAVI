@@ -22,11 +22,12 @@
                     },
                     
                 );
-                const data = await res.json();
-                if(data.error){
-                    set_error(data.error)
+                const resp = await res.json();
+                if(resp.error){
+                    set_error(resp.error)
                     return
                 }
+                let data = resp.files
                 document.getElementById("filelist").innerHTML=""
                 for(let i=0;i<data.length;i++){
                     //main div
@@ -41,12 +42,12 @@
                     if(data[i].type){
                         if (data[i].type=="image"){
                             let img = document.createElement("img")
-                            img.src = `${sessionStorage.getItem("navi_server_url")}/files/`+data[i].path
+                            img.src = `${sessionStorage.getItem("navi_server_url")}/`+data[i].path
                             content.append(img)
                         }
                         if (data[i].type=="video"){
                             let vid = document.createElement("video")
-                            vid.src = `${sessionStorage.getItem("navi_server_url")}/files/`+data[i].path
+                            vid.src = `${sessionStorage.getItem("navi_server_url")}/`+data[i].path
                             vid.controls=true
                             content.append(vid)
                         }
@@ -54,7 +55,7 @@
 
                     //open btn
                     let open = document.createElement("button");open.textContent="open";open.className="btn"
-                    open.onclick=()=>{window.location.href=`${sessionStorage.getItem("navi_server_url")}/files/${data[i].path}`}
+                    open.onclick=()=>{window.location.href=`${sessionStorage.getItem("navi_server_url")}/${data[i].path}`}
 
 
                     //view img btn
@@ -64,7 +65,7 @@
                     view_img.onclick=()=>{
                         if(open_image==false){
                             let img = document.createElement("img")
-                            img.src = `${sessionStorage.getItem("navi_server_url")}/files/`+data[i].path
+                            img.src = `${sessionStorage.getItem("navi_server_url")}/`+data[i].path
                             content.append(img)
                             open_image=true
                         }else{
@@ -83,7 +84,7 @@
                     download_btn.textContent = "download";download_btn.className="btn"
                     download_btn.onclick = () => {
                         const a = document.createElement("a");
-                        a.href = `${sessionStorage.getItem("navi_server_url")}/files/${data[i].path}`;
+                        a.href = `${sessionStorage.getItem("navi_server_url")}/${data[i].path}`;
                         a.download = data[i].path.split("/").pop(); // filename
                         document.body.appendChild(a);
                         a.click();

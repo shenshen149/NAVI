@@ -7,17 +7,19 @@
 </head>
 <body>
     <div id="nav"></div>
-    <H1>Main navi v0.2.0</H1>
+    <H1>Main navi v0.2.1</H1>
     <div>
         <h2>storage</h2>
         <button id="stor_btn"></button>
         <h2>server url</h2>
         <div id="server_url"></div>
         <input type="text" id="url-input" onchange="set_url(document.getElementById('url-input').value)">
+        <div id="url-list"></div>
         <h2>user data</h2>
         <button class="btn" onclick="save_to_json()">export data</button>
         <input class="btn" type="file" name="" id="import-file-input">
         <button class="btn" onclick="load_json_file()">import data</button>
+        <button class="btn" onclick="localStorage.clear();">clear data</button>
     </div>
     <h1>Games</h1>
     <a href="games/jumper.html">jumper</a>
