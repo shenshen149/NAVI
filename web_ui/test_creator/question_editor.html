@@ -77,6 +77,7 @@
             document.getElementById("editor").append(div)
         }
         function set_fillin_input(){
+            let sound = false
             let div = document.createElement("div")
             let title = document.createElement("div")
             title.innerHTML="<h3>fill in<h3>"
@@ -84,8 +85,9 @@
             question_input.placeholder="question"
             question_input.className="inp"
             let audio_template = document.createElement("button")
-            audio_template.textContent="audio template"
-            audio_template.onclick=()=>{question_input.value = "<button class='btn' onclick='speakText(' ')'>play sound</button>"}
+            audio_template.className="btn"
+            audio_template.textContent="has sound"
+            audio_template.onclick=()=>{sound=true;audio_template.style.backgroundColor="green"}
             let description_input = document.createElement("input")
             description_input.placeholder="description"
             description_input.className="inp"
@@ -101,7 +103,8 @@
                     type:"fill in",
                     question:question_input.value,
                     description:description_input.value,
-                    correct:correct_input.value
+                    correct:correct_input.value,
+                    has_sound:sound
                 })
                 render_question_data(question_data)
                 question_input.value=""

@@ -126,7 +126,12 @@
             if(data.type=="fill in"){
                 let question = document.createElement("div")
                 question.className="questiondiv"
-                question.innerHTML=`${data.question}`
+                if(data.has_sound){
+                    question.innerHTML=`<button class="btn" onclick="speakText('${data.question}')">play sound</button>`
+                }else{
+                    question.innerHTML=`${data.question}`
+                }
+                
                 let answer = document.createElement("div")
                 let input = document.createElement("input")
                 input.className="inp"
